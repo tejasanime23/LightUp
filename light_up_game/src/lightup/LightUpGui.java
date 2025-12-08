@@ -70,7 +70,7 @@ public class LightUpGui extends JFrame {
         GameGraph graph = new GameGraph(schematic);
         game = new LightUpGame(graph);
         
-        statusLabel.setText("New Game Started. Player 1 (You) vs AI.");
+        
         statusLabel.setForeground(Color.BLACK);
         updateBoardUi();
     }
@@ -80,7 +80,7 @@ public class LightUpGui extends JFrame {
         LightUpGame.MoveResult result = game.placeBulb(r, c, 1);
         
         if (result == LightUpGame.MoveResult.SUCCESSFUL_MOVE) {
-            statusLabel.setText("Bulb placed at (" + r + ", " + c + "). AI's turn next?");
+            statusLabel.setText("Bulb placed at (" + r + ", " + c + "). ");
             updateBoardUi();
         } else if (result == LightUpGame.MoveResult.WIN_FOR_CURRENT_PLAYER) {
             updateBoardUi();
@@ -88,7 +88,7 @@ public class LightUpGui extends JFrame {
             statusLabel.setForeground(new Color(0, 150, 0));
             JOptionPane.showMessageDialog(this, "You Win!");
         } else {
-            statusLabel.setText("Invalid Move! Check rules (Lit? Seen? Block constraint?)");
+            statusLabel.setText("Invalid Move");
             statusLabel.setForeground(Color.RED);
             // Flash effect?
             Toolkit.getDefaultToolkit().beep();
@@ -104,16 +104,7 @@ public class LightUpGui extends JFrame {
             LightUpGame.MoveResult result = game.computerAiMove();
             updateBoardUi();
             
-            if (result == LightUpGame.MoveResult.WIN_FOR_CURRENT_PLAYER) {
-                statusLabel.setText("Computer WINS! Better luck next time.");
-                statusLabel.setForeground(Color.RED);
-                JOptionPane.showMessageDialog(this, "Computer Wins!");
-            } else if (result == LightUpGame.MoveResult.INVALID_MOVE) {
-                 statusLabel.setText("Computer cannot move! Stalemate?");
-            } else {
-                statusLabel.setText("Computer placed a bulb. Your turn.");
-                statusLabel.setForeground(Color.BLACK);
-            }
+            
         });
         t.setRepeats(false);
         t.start();
@@ -143,7 +134,7 @@ public class LightUpGui extends JFrame {
                     // White Cell logic
                     if (cell.hasBulb()) {
                         btn.setBackground(Color.YELLOW);
-                        btn.setText("💡"); // Emoji Bulb or "@"
+                        btn.setText("Y"); // Emoji Bulb or "@"
                         btn.setForeground(Color.BLACK);
                     } else if (cell.isLit()) {
                         btn.setBackground(new Color(255, 255, 200)); // Light Yellow
