@@ -132,14 +132,14 @@ public class LightUpGame {
         // Priority 1: Forced Moves
         Move forcedMove = findForcedMove();
         if (forcedMove != null) {
-            System.out.println("AI: Executing Forced Move at " + forcedMove.r + "," + forcedMove.c);
+            System.out.println("COMPUTER: Executing Forced Move at " + forcedMove.r + "," + forcedMove.c);
             return placeBulb(forcedMove.r, forcedMove.c, 2);
         }
 
         // Priority 2: Greedy Move
         Move greedyMove = findGreedyMove();
         if (greedyMove != null) {
-             System.out.println("AI: Executing Greedy Move at " + greedyMove.r + "," + greedyMove.c);
+             System.out.println("COMPUTER: Executing Greedy Move at " + greedyMove.r + "," + greedyMove.c);
             return placeBulb(greedyMove.r, greedyMove.c, 2);
         }
 
